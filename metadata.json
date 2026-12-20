@@ -1,0 +1,6 @@
+{
+  "name": "I-FAMILY",
+  "description": "تطبيق رقابة أبوية لإدارة أجهزة الأبناء ومتابعة الشاشة المباشرة والتحكم عن بُعد بموافقة شفافة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

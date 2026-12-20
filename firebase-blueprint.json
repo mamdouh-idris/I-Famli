@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile storing selected role (PARENT or CHILD).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Display name shown inside family screens." },
+        "role": { "type": "string", "enum": ["PARENT", "CHILD"], "description": "Active device role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "PairingCode": {
+      "title": "PairingCode",
+      "description": "Short-lived 6-digit pairing code created by a parent to link a child device.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "6-digit numeric pairing code." },
+        "parentUid": { "type": "string", "description": "Parent user UID." },
+        "childName": { "type": "string", "description": "Label chosen by parent for the child." },
+        "used": { "type": "boolean", "description": "Whether a child device has claimed this code." },
+        "childUid": { "type": "string", "description": "Claiming child user UID." },
+        "deviceId": { "type": "string", "description": "Linked device document ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["code", "parentUid", "childName", "used", "createdAt", "updatedAt"]
+    },
+    "ManagedDevice": {
+      "title": "ManagedDevice",
+      "description": "Linked child smartphone with live telemetry, limits, lock state, and screen-share flags.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string" },
+        "childUid": { "type": "string" },
+        "memberUids": { "type": "array", "description": "Bounded 2-element list [parentUid, childUid]." },
+        "pairingCode": { "type": "string" },
+        "childName": { "type": "string" },
+        "deviceModel": { "type": "string" },
+        "avatarColor": { "type": "string", "enum": ["TEAL", "AMBER", "CORAL", "INDIGO"] },
+        "online": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "lockMessage": { "type": "string" },
+        "ringing": { "type": "boolean" },
+        "batteryLevel": { "type": "integer" },
+        "charging": { "type": "boolean" },
+        "networkType": { "type": "string", "enum": ["WIFI", "CELLULAR", "OFFLINE", "UNKNOWN"] },
+        "activeAppName": { "type": "string" },
+        "liveRequested": { "type": "boolean" },
+        "liveActive": { "type": "boolean" },
+        "accessibilityEnabled": { "type": "boolean" },
+        "dailyLimitMinutes": { "type": "integer" },
+        "usedMinutesToday": { "type": "integer" },
+        "bedtimeEnabled": { "type": "boolean" },
+        "bedtimeStart": { "type": "string" },
+        "bedtimeEnd": { "type": "string" },
+        "lastLocationLabel": { "type": "string" },
+        "lastLatitude": { "type": "number" },
+        "lastLongitude": { "type": "number" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "childUid", "memberUids", "pairingCode", "childName", "deviceModel", "avatarColor", "online", "locked", "lockMessage", "ringing", "batteryLevel", "charging", "networkType", "activeAppName", "liveRequested", "liveActive", "accessibilityEnabled", "dailyLimitMinutes", "usedMinutesToday", "bedtimeEnabled", "bedtimeStart", "bedtimeEnd", "createdAt", "updatedAt"]
+    },
+    "LiveFrame": {
+      "title": "LiveFrame",
+      "description": "Latest live MediaProjection JPEG frame captured with child consent.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string" },
+        "childUid": { "type": "string" },
+        "jpegBase64": { "type": "string" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "seq": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "childUid", "jpegBase64", "width", "height", "seq", "updatedAt"]
+    },
+    "RemoteCommand": {
+      "title": "RemoteCommand",
+      "description": "Parent-to-child remote control command (LOCK, UNLOCK, TAP, SWIPE, BACK, HOME, RING, MESSAGE, live stream requests).",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string" },
+        "childUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "type": { "type": "string", "enum": ["LOCK", "UNLOCK", "RING", "STOP_RING", "MESSAGE", "REQUEST_LIVE", "STOP_LIVE", "TAP", "SWIPE", "BACK", "HOME", "RECENTS"] },
+        "payload": { "type": "string" },
+        "normX": { "type": "number" },
+        "normY": { "type": "number" },
+        "endNormX": { "type": "number" },
+        "endNormY": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "EXECUTED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "childUid", "memberUids", "type", "status", "createdAt", "updatedAt"]
+    },
+    "ManagedAppRule": {
+      "title": "ManagedAppRule",
+      "description": "Per-app usage metric and parent block status for a linked child device.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string" },
+        "childUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "packageName": { "type": "string" },
+        "appName": { "type": "string" },
+        "category": { "type": "string", "enum": ["VIDEO", "GAME", "SOCIAL", "EDU", "OTHER"] },
+        "minutesToday": { "type": "integer" },
+        "blocked": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "childUid", "memberUids", "packageName", "appName", "category", "minutesToday", "blocked", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and role selection."
+    },
+    "/pairing_codes/{code}": {
+      "schema": { "$ref": "#/entities/PairingCode" },
+      "description": "6-digit pairing codes created by parents and claimed atomically by child devices."
+    },
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/ManagedDevice" },
+      "description": "Linked child devices accessible only to their parentUid and childUid."
+    },
+    "/devices/{deviceId}/live_frames/{frameId}": {
+      "schema": { "$ref": "#/entities/LiveFrame" },
+      "description": "Latest live JPEG screen frame uploaded by the child device."
+    },
+    "/devices/{deviceId}/commands/{commandId}": {
+      "schema": { "$ref": "#/entities/RemoteCommand" },
+      "description": "Remote control commands issued by the parent and executed by the child."
+    },
+    "/devices/{deviceId}/apps/{appDocId}": {
+      "schema": { "$ref": "#/entities/ManagedAppRule" },
+      "description": "Per-app usage and parent blocking toggles for the child device."
+    }
+  }
+}

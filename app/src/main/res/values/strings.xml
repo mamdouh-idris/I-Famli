@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">I-FAMILY</string>
+    <string name="accessibility_service_label">التحكم العائلي عن بُعد</string>
+    <string name="accessibility_service_description">يسمح لولي الأمر المربوط بتنفيذ النقرات وأزرار الرجوع والرئيسية لمساعدة الابن أو الابنة أثناء البث المباشر بموافقة واضحة.</string>
+    <string name="notification_channel_live">البث المباشر للشاشة</string>
+    <string name="notification_live_title">مشاركة الشاشة مع ولي الأمر نشطة</string>
+    <string name="notification_live_text">يتم عرض شاشة هذا الجهاز مباشرة. اضغط لإيقاف البث في أي وقت.</string>
+    <string name="action_stop_live">إيقاف البث</string>
+</resources>
